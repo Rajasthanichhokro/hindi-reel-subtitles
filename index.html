@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Private, offline Hindi reel subtitle editor with SRT and WebVTT export.">
+<title>Hindi Reel Subtitles • हिंदी सबटाइटल</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true">अ</span><div><h1>Hindi Reel Subtitles</h1><p>हिंदी · राजस्थानी · किसी भी भाषा के सबटाइटल</p></div></div><span class="badge">🔒 Offline • MIT</span></header>
+<main>
+<section class="intro"><h2>अपनी आवाज़ को पढ़ने लायक बनाएं।</h2><p>वीडियो में सही जगह पर टेक्स्ट रखें। कोई अकाउंट या अपलोड नहीं। आपका वीडियो आपके डिवाइस पर ही रहता है।</p></section>
+<div class="workspace">
+<section class="card viewer" aria-labelledby="preview-title"><h2 id="preview-title">1. वीडियो प्रीव्यू</h2>
+<label class="file-button">📁 वीडियो चुनें<input id="videoFile" type="file" accept="video/*"></label><p id="fileLabel" class="subtle">वीडियो न हो तो भी टाइमिंग बना सकते हैं।</p>
+<div id="preview" class="preview"><video id="video" controls playsinline preload="metadata" hidden></video><div id="blank" class="blank">9:16<br><span>आपका वीडियो यहाँ दिखेगा</span></div><div id="overlay" class="caption" aria-hidden="true"></div></div>
+<div class="timebar"><output id="clock">00:00:00.000</output><button id="stamp" class="secondary" type="button">+ यहाँ नया कैप्शन</button></div>
+<p class="subtle">प्रीव्यू केवल टाइमिंग देखने के लिए है; वीडियो में टेक्स्ट स्थायी रूप से नहीं जुड़ता।</p>
+</section>
+<section class="card" aria-labelledby="script-title"><h2 id="script-title">2. स्क्रिप्ट से बनाएं</h2><label for="script">नरेशन या संवाद (हर पैराग्राफ अलग लाइन में)</label><textarea id="script" rows="7" placeholder="मटके का पानी ठंडा कैसे होता है?&#10;मिट्टी के छोटे छिद्रों से पानी बाहर आता है।"></textarea>
+<div class="row"><label>कुल समय (सेकंड)<input id="total" type="number" min="1" max="359999" step=".1" value="30"></label><label>प्रति कैप्शन अक्षर लक्ष्य<input id="limit" type="number" min="10" max="100" value="34"></label></div>
+<button id="generate" class="primary" type="button">⚡ अनुमानित टाइमिंग बनाएं</button>
+<p class="subtle">यह स्क्रिप्ट की लंबाई के आधार पर अनुमान लगाता है, आवाज़ पहचान नहीं करता। प्रीव्यू में समय ठीक करें।</p>
+<hr>
+<h3>मौजूदा कैप्शन खोलें</h3><label class="file-button outline">SRT इम्पोर्ट करें<input id="srtFile" type="file" accept=".srt,text/plain"></label>
+<button id="sample" class="secondary" type="button">उदाहरण आज़माएं</button>
+</section>
+</div>
+<section class="card editor" aria-labelledby="editor-title">
+<div class="heading"><div><h2 id="editor-title">3. टाइमिंग और टेक्स्ट सुधारें</h2><p class="subtle">सेकंड (2.5) या 00:00:02.500 लिखें।</p></div><button id="add" class="secondary" type="button">+ कैप्शन</button></div>
+<div class="toolbar"><label>सभी टाइमिंग शिफ्ट (सेकंड)<input id="shift" type="number" value="0" step=".1"></label><button id="applyShift" class="secondary" type="button">लागू करें</button><button id="sort" class="secondary" type="button">समय से क्रम</button><button id="clear" class="danger" type="button">साफ़ करें</button></div>
+<div id="cues" class="cues"></div><div id="issues" class="issues" role="status" aria-live="polite"></div>
+<div class="exports"><button id="srt" class="primary" type="button">↓ SRT डाउनलोड</button><button id="vtt" class="secondary" type="button">↓ VTT डाउनलोड</button><button id="copy" class="secondary" type="button">SRT कॉपी</button></div>
+<p id="message" role="status" aria-live="polite"></p>
+<p class="subtle">SRT/VTT को समर्थित वीडियो एडिटर में इम्पोर्ट करें। ड्राफ्ट अपने ब्राउज़र में सेव होता है; वीडियो फाइल सेव नहीं होती।</p>
+</section>
+</main>
+<footer>Hindi Reel Subtitles v0.1.0 • खुला स्रोत (MIT) • बिना सर्वर या ट्रैकिंग • Made for creators</footer>
+<script src="core.js"></script><script src="app.js"></script>
+</body></html>
